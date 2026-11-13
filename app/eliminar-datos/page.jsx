@@ -2,7 +2,7 @@ import LegalPage from '@/app/components/LegalPage'
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_OPERATOR_NAME,
-  LEGAL_UPDATED_LABEL,
+  PRIVACY_UPDATED_LABEL,
 } from '@/lib/legalConfig'
 
 export const metadata = {
@@ -19,7 +19,7 @@ export default function EliminarDatos() {
   )
 
   return (
-    <LegalPage title="Eliminar mis datos" updated={LEGAL_UPDATED_LABEL}>
+    <LegalPage title="Eliminar mis datos" updated={PRIVACY_UPDATED_LABEL}>
       <section>
         <h2>1. Responsable</h2>
         <p className="mt-2">
@@ -29,9 +29,29 @@ export default function EliminarDatos() {
       </section>
 
       <section>
-        <h2>2. Cómo presentar la solicitud</h2>
+        <h2>2. Desde la aplicación</h2>
         <p className="mt-2">
-          Envía un correo a{' '}
+          Si tienes la aplicación, puedes eliminar tu cuenta tú mismo, sin escribirnos:
+        </p>
+        <ol className="mt-2">
+          <li>Abre Repuestos Mérida e inicia sesión.</li>
+          <li>Toca <strong>Mi cuenta</strong> y luego el engranaje de ajustes, arriba a la derecha.</li>
+          <li>
+            Toca <strong>Eliminar mi cuenta</strong>, confirma dos veces y vuelve a identificarte
+            (con Google, Apple, tu contraseña o un código por WhatsApp, según cómo entraste).
+          </li>
+        </ol>
+        <p className="mt-2">
+          Se borran en ese momento tu perfil, tu foto, tu verificación, tus repuestos publicados,
+          tus anuncios y tus preguntas. No se puede deshacer.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Por correo</h2>
+        <p className="mt-2">
+          Si no puedes entrar a la aplicación, o quieres eliminar solo una parte de tu información,
+          envía un correo a{' '}
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}?subject=${subject}&body=${body}`}>
             {LEGAL_CONTACT_EMAIL}
           </a>{' '}
@@ -43,7 +63,7 @@ export default function EliminarDatos() {
       </section>
 
       <section>
-        <h2>3. Verificación y plazo</h2>
+        <h2>4. Verificación y plazo de las solicitudes por correo</h2>
         <p className="mt-2">
           Confirmaremos la recepción y podremos pedir una verificación proporcional para impedir
           que otra persona elimine tu cuenta. Procuraremos completar la solicitud dentro de un
@@ -53,7 +73,7 @@ export default function EliminarDatos() {
       </section>
 
       <section>
-        <h2>4. Qué se elimina</h2>
+        <h2>5. Qué se elimina</h2>
         <p className="mt-2">
           Según tu solicitud, podremos eliminar o anonimizar perfil, datos de contacto, documentos
           de verificación, publicaciones, imágenes y demás información vinculada. El contenido que
@@ -63,7 +83,7 @@ export default function EliminarDatos() {
       </section>
 
       <section>
-        <h2>5. Consecuencias</h2>
+        <h2>6. Consecuencias</h2>
         <p className="mt-2">
           La eliminación puede impedirte recuperar publicaciones, beneficios, historial y acceso a
           funciones verificadas. Guarda antes cualquier información que necesites conservar.

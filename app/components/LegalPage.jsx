@@ -9,7 +9,7 @@ export default function LegalPage({ title, updated, children }) {
         </Link>
         <h1 className="mt-5 text-3xl font-bold text-gray-950">{title}</h1>
         <p className="mt-2 text-sm text-gray-500">Última actualización: {updated}</p>
-        <div className="mt-8 space-y-7 leading-7 [&_a]:text-blue-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gray-950 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+        <div className="mt-8 space-y-7 leading-7 [&_a]:text-blue-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gray-950 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6">
           {children}
         </div>
         <nav className="mt-10 border-t border-gray-200 pt-6 text-sm" aria-label="Páginas legales">
