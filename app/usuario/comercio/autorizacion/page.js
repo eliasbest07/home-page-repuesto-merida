@@ -642,6 +642,30 @@ export default function ComercioAutorizacionPage() {
     if (currentVenta && item.venta && item.venta !== currentVenta) return false
     return true
   })
+  // Bandeja global: los pendientes de TODOS los días. La lista lateral solo
+  // muestra los comercios del día seleccionado, así que un pendiente de un
+  // comercio guardado en otro día quedaba sin forma de encontrarse.
+  const pendingInbox = (() => {
+    const groups = new Map()
+    let orphanCount = 0
+    for (const item of repuestos) {
+      if (item.aprobado || item.archivado || item.eliminado) continue
+      const matches = allGlobalCommerces.filter((commerce) => belongsToCommerce(item, commerce))
+      const commerce = matches.find((candidate) => candidate.dia === item.dia) || matches[0]
+      if (!commerce) {
+        orphanCount += 1
+        continue
+      }
+      const key = `${commerce.dia}_${commerce.comercio_id}`
+      const group = groups.get(key) || { commerce, count: 0 }
+      group.count += 1
+      groups.set(key, group)
+    }
+    return {
+      groups: Array.from(groups.values()).sort((a, b) => b.count - a.count),
+      orphanCount,
+    }
+  })()
   const repuestosPendientes = commerceRepuestos.filter((item) => !item.aprobado && !item.archivado)
   const repuestosPublicados = commerceRepuestos.filter((item) => item.aprobado && !item.archivado)
   const repuestosArchivados = commerceRepuestos.filter((item) => item.archivado)
@@ -1705,6 +1729,33 @@ export default function ComercioAutorizacionPage() {
 
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-4 py-5 lg:grid-cols-[320px_minmax(0,1fr)]">
         <aside ref={sidebarRef} className="min-w-0 space-y-4 scroll-mt-20">
+          {(pendingInbox.groups.length > 0 || pendingInbox.orphanCount > 0) && (
+            <section className="rounded-lg border border-amber-300 bg-amber-50 p-4 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-extrabold uppercase text-amber-700">Pendientes por aprobar</p>
+                <StatusPill tone="warn">
+                  {pendingInbox.groups.reduce((total, group) => total + group.count, 0) + pendingInbox.orphanCount}
+                </StatusPill>
+              </div>
+              <p className="mt-1 text-[11px] font-semibold text-amber-800">Todos los días · toca un comercio para aprobar</p>
+              <div className="mt-3 grid min-w-0 gap-2">
+                {pendingInbox.groups.map(({ commerce }) => renderCommerceButton(commerce, true))}
+              </div>
+              {pendingInbox.orphanCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!showAllRepuestos) toggleAllRepuestos()
+                    setAllRepuestosFilter('pendiente')
+                    setAllRepuestosPage(1)
+                  }}
+                  className="mt-2 w-full rounded-lg border border-dashed border-amber-400 px-3 py-2 text-left text-xs font-extrabold text-amber-800"
+                >
+                  {pendingInbox.orphanCount} sin comercio en el panel · ver en Repuestos (todos)
+                </button>
+              )}
+            </section>
+          )}
           <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
             <p className="text-xs font-extrabold uppercase text-slate-500">Dia de venta</p>
             <div className="mt-3 grid grid-cols-2 gap-2">
