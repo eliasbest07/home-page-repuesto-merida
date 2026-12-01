@@ -141,11 +141,10 @@ function searchTokens(...values) {
   )).slice(0, 40)
 }
 
+// Año opcional y en texto libre: hay piezas que sirven para varios años o
+// todos ("2005-2012", "todos"), no solo un año exacto.
 function cleanYear(value) {
-  const year = cleanPhone(value).slice(0, 4)
-  if (!year) return ''
-  const n = Number(year)
-  return n >= 1900 && n <= 2100 ? year : ''
+  return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 20)
 }
 
 // Precio como texto libre (ej. "10", "10 verdes", "Consultar"). Para mostrarlo
@@ -908,7 +907,7 @@ export async function POST(request) {
     }
 
     // Modelo compartido para autocompletado: deduplicado por marca+modelo+anio.
-    const modeloId = [slug(marca), slug(modelo), anio].filter(Boolean).join('_')
+    const modeloId = [slug(marca), slug(modelo), slug(anio)].filter(Boolean).join('_')
     const writes = [repuestoRef.set(repuestoData)]
     if (modeloId) {
       writes.push(

@@ -608,7 +608,10 @@ export default function ComercioAutorizacionPage() {
   const commerceCedulaPending = commerceIdentity.status === 'pendiente'
   const commerceEligibility = form.publication_eligibility || {}
   const commerceCanPublish = commerceEligibility.allowed === true
-  const currentVenta = selectedVenta || form.lista_ventas_repuestos[0] || ''
+  const savedVenta = selectedVenta || form.lista_ventas_repuestos[0] || ''
+  // Muchos comercios (p. ej. los que llegan por el bot) no tienen ventas en su
+  // ficha. Sin una venta el botón de crear quedaba deshabilitado sin explicación.
+  const currentVenta = savedVenta || 'Repuestos'
   const catalogUserIdsFor = (commerce = {}) => Array.from(new Set([
     ...(catalogUserIdsByCommerce[commerceKey(commerce)] || []),
     commerce.catalog_user_id,
@@ -639,7 +642,7 @@ export default function ComercioAutorizacionPage() {
   }).length
   const repuestosVisibles = commerceRepuestos.filter((item) => {
     if (item.archivado) return false
-    if (currentVenta && item.venta && item.venta !== currentVenta) return false
+    if (savedVenta && item.venta && item.venta !== savedVenta) return false
     return true
   })
   // Bandeja global: los pendientes de TODOS los días. La lista lateral solo
@@ -712,6 +715,13 @@ export default function ComercioAutorizacionPage() {
     && repuestoForm.modelo.trim()
     && repuestoForm.nombre.trim(),
   )
+  const repuestoFormMissing = [
+    !selectedCommerceId && 'guardar o seleccionar el comercio',
+    selectedCommerceId && !commerceCanPublish && 'que el comercio esté habilitado para publicar (cédula, cuenta y autorización)',
+    !repuestoForm.marca && 'elegir la marca',
+    !repuestoForm.modelo.trim() && 'escribir el modelo',
+    !repuestoForm.nombre.trim() && 'escribir el nombre del repuesto',
+  ].filter(Boolean)
 
   // Si al cambiar el toggle Carro/Moto la marca elegida ya no esta en la lista, se limpia.
   useEffect(() => {
@@ -2019,7 +2029,7 @@ export default function ComercioAutorizacionPage() {
                           <input value={editingRepuestoForm.modelo} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, modelo: event.target.value.slice(0, 80) }))} placeholder="Modelo" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                         </div>
                         <div className="grid grid-cols-2 gap-2">
-                          <input value={editingRepuestoForm.anio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, anio: event.target.value.replace(/\D/g, '').slice(0, 4) }))} placeholder="Año" inputMode="numeric" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+                          <input value={editingRepuestoForm.anio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, anio: event.target.value.slice(0, 20) }))} placeholder="Año (opcional)" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                           <input value={editingRepuestoForm.precio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, precio: event.target.value.slice(0, 40) }))} placeholder="Precio" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                         </div>
                         <input value={editingRepuestoForm.nombre} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, nombre: event.target.value.slice(0, 120) }))} placeholder="Nombre del repuesto" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
@@ -2331,7 +2341,7 @@ export default function ComercioAutorizacionPage() {
                         <input value={editingRepuestoForm.modelo} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, modelo: event.target.value.slice(0, 160) }))} placeholder="Modelo" className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
                       </div>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <input value={editingRepuestoForm.anio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, anio: event.target.value.replace(/\D/g, '').slice(0, 4) }))} placeholder="Año" inputMode="numeric" className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
+                        <input value={editingRepuestoForm.anio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, anio: event.target.value.slice(0, 20) }))} placeholder="Año (opcional)" className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
                         <input value={editingRepuestoForm.precio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, precio: event.target.value.slice(0, 40) }))} placeholder="Precio" className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
                       </div>
                       <input value={editingRepuestoForm.nombre} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, nombre: event.target.value.slice(0, 120) }))} placeholder="Nombre del repuesto" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm" />
@@ -2435,7 +2445,7 @@ export default function ComercioAutorizacionPage() {
                         <input value={editingRepuestoForm.modelo} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, modelo: event.target.value.slice(0, 80) }))} placeholder="Modelo" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                       </div>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <input value={editingRepuestoForm.anio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, anio: event.target.value.replace(/\D/g, '').slice(0, 4) }))} placeholder="Año" inputMode="numeric" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+                        <input value={editingRepuestoForm.anio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, anio: event.target.value.slice(0, 20) }))} placeholder="Año (opcional)" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                         <input value={editingRepuestoForm.precio} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, precio: event.target.value.slice(0, 40) }))} placeholder="Precio" className="min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                       </div>
                       <input value={editingRepuestoForm.nombre} onChange={(event) => setEditingRepuestoForm((current) => ({ ...current, nombre: event.target.value.slice(0, 120) }))} placeholder="Nombre del repuesto" className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
@@ -2693,9 +2703,8 @@ export default function ComercioAutorizacionPage() {
                   />
                   <input
                     value={repuestoForm.anio}
-                    onChange={(event) => setRepuestoForm((current) => ({ ...current, anio: event.target.value.replace(/\D/g, '').slice(0, 4) }))}
-                    placeholder="Ano"
-                    inputMode="numeric"
+                    onChange={(event) => setRepuestoForm((current) => ({ ...current, anio: event.target.value.slice(0, 20) }))}
+                    placeholder="Año (opcional · ej. 2010, 2005-2012, todos)"
                     className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:border-amber-400"
                   />
                 </div>
@@ -2730,6 +2739,11 @@ export default function ComercioAutorizacionPage() {
                 <PrimaryButton type="submit" disabled={repuestoSaving || !repuestoFormReady} className="w-full sm:w-auto">
                   {repuestoSaving ? 'Guardando...' : 'Crear repuesto pendiente'}
                 </PrimaryButton>
+                {!repuestoSaving && repuestoFormMissing.length > 0 && (
+                  <p className="text-xs font-semibold text-amber-700">
+                    Falta: {repuestoFormMissing.join(', ')}.
+                  </p>
+                )}
               </form>
 
               <div className="mt-4 grid gap-3">
