@@ -39,9 +39,11 @@ export default function CookieConsent() {
   return (
     <>
       {showDialog && (
-        // Barra baja y corta: en un teléfono pequeño no tapa la portada.
+        // Barra baja y corta: en un teléfono pequeño no tapa la portada. Va en
+        // la misma capa que el banner de descarga y, al dibujarse después en el
+        // layout, queda por encima de él.
         <section
-          className="fixed inset-x-2 bottom-2 z-[100] mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-gray-950 px-4 py-3 text-white shadow-lg"
+          className="fixed inset-x-2 bottom-2 z-[2147483647] mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-gray-950 px-4 py-3 text-white shadow-lg"
           role="dialog"
           aria-label="Preferencias de cookies"
         >

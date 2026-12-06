@@ -4,14 +4,14 @@ import { LOCAL_SEO_SIGNALS } from '@/lib/localSeoSignals'
 import { FONDOS_MERIDA, leerFondosFirebase } from '@/lib/fondoPortada'
 import FondoPortada from '@/app/components/FondoPortada'
 import BotonUsar from '@/app/components/BotonUsar'
+import BotonesTiendas, { APP_STORE_URL, PLAY_URL } from '@/app/components/BotonesTiendas'
+import { POSTS } from '@/app/blog/posts'
 
 // Landing de la app: enseña a usar Repuestos Mérida App con capturas reales
 // (tomadas en un Motorola con la app 1.1.3). Es un componente de servidor sin
 // JavaScript propio, pensado para teléfonos de gama baja.
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://repuestosmerida.com'
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.btmstudio.rep_merida'
-const APP_STORE_URL = 'https://apps.apple.com/app/id6783600411'
 const WA_SOPORTE = '584123375417'
 
 const CAPTURAS = {
@@ -373,6 +373,43 @@ function construirJsonLd() {
       sameAs: [PLAY_URL, APP_STORE_URL],
     },
     {
+      // Ficha de negocio local, con el mismo @id que tenía la portada anterior:
+      // es la señal de ubicación para búsquedas como «repuestos Mérida».
+      '@context': 'https://schema.org',
+      '@type': 'AutoPartsStore',
+      '@id': `${inicio}#autopartsstore`,
+      name: 'Repuestos Mérida',
+      url: inicio,
+      image: `${SITE_URL}/iconorm.png`,
+      description:
+        'Catálogo de los comercios de repuestos de Mérida, Venezuela, en una app gratuita: búsqueda por marca, modelo y año, mapa de tiendas y contacto con el vendedor por WhatsApp.',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: LOCAL_SEO_SIGNALS.region.city,
+        addressRegion: LOCAL_SEO_SIGNALS.region.state,
+        addressCountry: 'VE',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 8.5897,
+        longitude: -71.1561,
+      },
+      areaServed: [
+        {
+          '@type': 'City',
+          name: `${LOCAL_SEO_SIGNALS.region.city}, ${LOCAL_SEO_SIGNALS.region.state}`,
+        },
+        {
+          '@type': 'AdministrativeArea',
+          name: `${LOCAL_SEO_SIGNALS.region.municipality}, ${LOCAL_SEO_SIGNALS.region.state}`,
+        },
+      ],
+      telephone: `+${WA_SOPORTE}`,
+      knowsAbout: LOCAL_SEO_SIGNALS.highValueKeywords,
+      parentOrganization: { '@type': 'Organization', name: 'Gochos Group' },
+      sameAs: [PLAY_URL, APP_STORE_URL],
+    },
+    {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${inicio}#website`,
@@ -411,49 +448,6 @@ function construirJsonLd() {
 }
 
 // ── Piezas ───────────────────────────────────────────────────────────────
-
-function IconoPlay() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="currentColor">
-      <path d="M4.2 2.6a1.3 1.3 0 0 0-.7 1.2v16.4c0 .5.3 1 .7 1.2l9.3-9.4-9.3-9.4Zm10.5 10.6 2.4 2.4-10.9 6.2 8.5-8.6Zm3.7-3.2 2.7 1.5c.9.5.9 1.8 0 2.4l-2.8 1.6-2.7-2.7 2.8-2.8ZM6.2 2.2l10.9 6.2-2.4 2.4-8.5-8.6Z" />
-    </svg>
-  )
-}
-
-function IconoApple() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="currentColor">
-      <path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.9-1.1-2.9-4.2ZM13.9 5.3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z" />
-    </svg>
-  )
-}
-
-function BotonesTiendas({ oscuro = false }) {
-  const principal = oscuro
-    ? 'bg-brand-yellow text-gray-950 hover:bg-brand-yellow-h'
-    : 'bg-gray-950 text-white hover:bg-gray-800'
-  const secundario = oscuro
-    ? 'border-white/70 text-white hover:bg-white/10'
-    : 'border-gray-950 text-gray-950 hover:bg-gray-950/5'
-  return (
-    <div className="flex flex-col gap-3 sm:flex-row">
-      <a
-        href={PLAY_URL}
-        className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-5 font-semibold transition-colors ${principal}`}
-      >
-        <IconoPlay />
-        Descargar en Google Play
-      </a>
-      <a
-        href={APP_STORE_URL}
-        className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border-2 px-5 font-semibold transition-colors ${secundario}`}
-      >
-        <IconoApple />
-        Descargar en App Store
-      </a>
-    </div>
-  )
-}
 
 // Cada captura existe en 240, 400 y 720 px de ancho (`nombre-240.webp`,
 // `nombre-400.webp` y `nombre.webp`). La web tiene `images.unoptimized`, así
@@ -698,6 +692,39 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* Guías del blog: enlaces internos con texto descriptivo para que
+            Google llegue a ellas desde el inicio. Solo texto, sin imágenes. */}
+        <section id="guias" aria-labelledby="guias-titulo" className="scroll-mt-4 border-t border-gray-200 bg-gray-50 py-14 sm:py-20">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+            <h2 id="guias-titulo" className="font-brand text-2xl text-gray-950 sm:text-4xl">
+              Guías para pedir el repuesto correcto
+            </h2>
+            <ul className="mt-8 divide-y divide-gray-300 border-y border-gray-300">
+              <li>
+                <Link href="/guia-repuesto" className="block py-4 hover:text-yellow-700">
+                  <span className="font-semibold text-gray-950">Qué datos enviar para pedir un repuesto en Mérida</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-gray-600">
+                    Lista de lo que piden los comercios y un mensaje listo para copiar.
+                  </span>
+                </Link>
+              </li>
+              {POSTS.filter((post) => !post.noindex).map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="block py-4 hover:text-yellow-700">
+                    <span className="font-semibold text-gray-950">{post.title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-gray-600">{post.excerpt}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm">
+              <Link href="/blog" className="font-semibold text-gray-950 underline underline-offset-4 hover:text-yellow-700">
+                Ver el blog
+              </Link>
+            </p>
+          </div>
+        </section>
+
         <section id="descargar" aria-labelledby="descargar-titulo" className="scroll-mt-4 bg-gray-950 py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <h2 id="descargar-titulo" className="max-w-2xl font-brand text-3xl leading-tight text-brand-yellow sm:text-5xl">
@@ -723,6 +750,8 @@ export default async function Home() {
       <footer className="bg-gray-950 pb-10 text-sm text-gray-400">
         <div className="mx-auto max-w-6xl border-t border-gray-800 px-4 pt-8 sm:px-6">
           <nav aria-label="Información legal y soporte" className="flex flex-wrap gap-x-6 gap-y-3">
+            <Link href="/blog" className="hover:text-white">Blog</Link>
+            <Link href="/guia-repuesto" className="hover:text-white">Guía para pedir repuestos</Link>
             <Link href="/registro" className="hover:text-white">Registro y verificación de cédula</Link>
             <Link href="/soporte" className="hover:text-white">Soporte</Link>
             <a href={`https://wa.me/${WA_SOPORTE}`} className="hover:text-white">WhatsApp de soporte</a>

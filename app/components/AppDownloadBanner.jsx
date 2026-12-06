@@ -16,11 +16,13 @@ const HIDDEN_PREFIXES = ['/registro', '/auth']
 const CONSENT_KEY = 'repuestos-merida-cookie-consent'
 const CONSENT_EVENT = 'repuestos-merida:cookie-consent'
 
-function cookieDecisionMade() {
+// 'accepted', 'rejected' o null (sin decidir). Si no se puede leer, se toma
+// como decidido para que el banner no quede oculto para siempre.
+function cookieDecision() {
   try {
-    return Boolean(window.localStorage.getItem(CONSENT_KEY))
+    return window.localStorage.getItem(CONSENT_KEY)
   } catch {
-    return true
+    return 'accepted'
   }
 }
 
@@ -59,6 +61,9 @@ export default function AppDownloadBanner() {
   const pathname = usePathname() || '/'
   const [platform, setPlatform] = useState(null)
   const [visible, setVisible] = useState(false)
+  // Quien rechazó las cookies tiene abajo a la izquierda el botón «Cookies»
+  // para cambiar de opinión: el banner sube para no taparlo.
+  const [cookiesRejected, setCookiesRejected] = useState(false)
 
   useEffect(() => {
     const p = detectPlatform()
@@ -69,8 +74,12 @@ export default function AppDownloadBanner() {
     // página ya carga desplazada, p. ej. al volver atrás), una vez decidido lo
     // de las cookies.
     let scrolled = window.scrollY > 0
-    let decided = cookieDecisionMade()
-    const maybeShow = () => { if (scrolled && decided) setVisible(true) }
+    let decided = Boolean(cookieDecision())
+    const maybeShow = () => {
+      if (!scrolled || !decided) return
+      setCookiesRejected(cookieDecision() === 'rejected')
+      setVisible(true)
+    }
     const onFirstScroll = () => { scrolled = true; maybeShow() }
     const onConsent = () => { decided = true; maybeShow() }
     maybeShow()
@@ -93,7 +102,7 @@ export default function AppDownloadBanner() {
 
   return (
     <div
-      className="fixed inset-x-3 bottom-3 z-[2147483647] md:hidden"
+      className={`fixed inset-x-3 z-[2147483647] md:hidden ${cookiesRejected ? 'bottom-14' : 'bottom-3'}`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       role="region"
       aria-label="Descargar la app de Repuestos Mérida"

@@ -6,9 +6,11 @@ const NOINDEX_HEADERS = ['/api/:path*', '/auth/:path*', '/registro', '/registro/
 // había antes redirigen a la guía más cercana (o al inicio), para no romper
 // enlaces compartidos ni perder lo que Google ya tenía indexado.
 const REDIRECCIONES_A_LA_GUIA = [
-  ['/blog', '/'],
-  ['/blog/:path*', '/'],
-  ['/guia-repuesto', '/#buscar'],
+  // Del blog solo se quitaron los artículos de la Plaza web y del club/bingo;
+  // el resto del blog y /guia-repuesto siguen publicados.
+  ['/blog/como-usar-plaza-repuestos-merida', '/#plaza'],
+  ['/blog/bingo-confianza-club-andino', '/'],
+  ['/blog/beneficios-club-andino', '/'],
   ['/rio-albarregas', '/'],
   ['/rifa', '/'],
   ['/rifa/:path*', '/'],
