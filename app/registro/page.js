@@ -11,14 +11,17 @@ import { ref as stRef, uploadBytes, getDownloadURL } from 'firebase/storage'
 import { saveSession, clearSession, ensureSession } from '@/lib/rifaSession'
 import { LEGAL_VERSION } from '@/lib/legalConfig'
 import { sanitizePublicProfile } from '@/lib/publicProfileContract'
+import PedirEnlace, { DESTINO_REGISTRO } from './PedirEnlace'
 
 const MapPicker = dynamic(() => import('@/app/components/MapPicker'), { ssr: false })
 
 const FIELD = 'border border-gray-200 rounded-xl px-4 py-3 text-base w-full focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100 transition-all bg-white'
 
+// La web solo conserva el registro y la verificación de cédula: cualquier otro
+// destino (páginas que ya no existen) termina en el paso de la cédula.
 function safeRedirect(value) {
-  if (!value || typeof value !== 'string') return '/'
-  if (!value.startsWith('/') || value.startsWith('//')) return '/'
+  if (!value || typeof value !== 'string') return DESTINO_REGISTRO
+  if (!value.startsWith('/registro/')) return DESTINO_REGISTRO
   return value
 }
 
@@ -36,6 +39,7 @@ function RegistroInner() {
   const redirect     = safeRedirect(searchParams.get('redirect'))
 
   const [session, setSessionState] = useState(null)
+  const [sinSesion, setSinSesion] = useState(false)
   const [nombre, setNombre]       = useState('')
   const [fotoFile, setFotoFile]   = useState(null)
   const [fotoPreview, setPreview] = useState(null)
@@ -48,7 +52,7 @@ function RegistroInner() {
 
   useEffect(() => {
     ensureSession().then((s) => {
-      if (!s?.telefono) { router.replace(`/login?redirect=${encodeURIComponent('/registro?redirect=' + redirect)}`); return }
+      if (!s?.telefono) { setSinSesion(true); return }
       if (s.perfil) { router.replace(redirect); return }
       setSessionState(s)
       // Prellenar con la info ya guardada/oficial recuperada por el login.
@@ -78,7 +82,7 @@ function RegistroInner() {
 
       const usersKey = session.canonical_uid || session.realtime_uid || auth.currentUser?.uid
       if (!usersKey || auth.currentUser?.uid !== usersKey) {
-        throw new Error('La sesión Firebase no coincide. Inicia sesión nuevamente.')
+        throw new Error('La sesión Firebase no coincide. Pide un enlace nuevo al Oso por WhatsApp.')
       }
       // Conserva la foto oficial/recuperada si el usuario no sube una nueva.
       let foto_url = session.prefill?.foto_url || null
@@ -169,15 +173,17 @@ function RegistroInner() {
 
   function salir() {
     clearSession()
-    router.replace('/login')
+    setSessionState(null)
+    setSinSesion(true)
   }
 
+  if (sinSesion) return <PedirEnlace />
   if (!session) return null
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-white to-emerald-50">
       <nav className="bg-gray-900 h-14 flex items-center justify-between px-4 shadow-lg">
-        <Link href="/login" className="text-gray-400 hover:text-white text-sm">← Atrás</Link>
+        <Link href="/" className="text-gray-400 hover:text-white text-sm">← Inicio</Link>
         <button onClick={salir} className="text-gray-400 hover:text-white text-sm">Salir</button>
       </nav>
 
@@ -185,7 +191,7 @@ function RegistroInner() {
         <div className="w-full max-w-md bg-white rounded-3xl shadow-xl p-6 sm:p-8 border border-gray-100">
           <div className="text-center mb-6">
             <h1 className="text-2xl font-bold font-brand text-gray-900">Completa tu perfil</h1>
-            <p className="text-sm text-gray-500 mt-1">Estos datos solo se usan para identificarte.</p>
+            <p className="text-sm text-gray-500 mt-1">Estos datos solo se usan para identificarte. Después verificas tu cédula.</p>
           </div>
 
           <div className="space-y-4">
@@ -269,7 +275,7 @@ function RegistroInner() {
               </span>
             </label>
 
-            <button onClick={guardar} disabled={loading || !legalAccepted} className="btn-brand w-full justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50">
+            <button onClick={guardar} disabled={loading || !legalAccepted} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-yellow px-6 py-3 font-bold text-brand-dark transition hover:bg-brand-yellow-h disabled:cursor-not-allowed disabled:opacity-50">
               {loading && <Spinner />}
               {loading ? stepLabel : 'Continuar'}
             </button>

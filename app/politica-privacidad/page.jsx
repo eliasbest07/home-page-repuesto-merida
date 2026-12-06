@@ -3,7 +3,7 @@ import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_OPERATOR_NAME,
   LEGAL_TRADE_NAME,
-  LEGAL_UPDATED_LABEL,
+  PRIVACY_UPDATED_LABEL,
 } from '@/lib/legalConfig'
 
 export const metadata = {
@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function PoliticaPrivacidad() {
   return (
-    <LegalPage title="Política de Privacidad de Repuestos Mérida" updated={LEGAL_UPDATED_LABEL}>
+    <LegalPage title="Política de Privacidad de Repuestos Mérida" updated={PRIVACY_UPDATED_LABEL}>
       <section>
         <h2>1. Alcance y responsable</h2>
         <p className="mt-2">
@@ -36,7 +36,9 @@ export default function PoliticaPrivacidad() {
         <ul className="mt-2">
           <li>
             <strong>Identificación y contacto:</strong> nombre, correo electrónico, identificador de
-            cuenta de Google, número de WhatsApp, foto de perfil y datos de sesión.
+            cuenta de Google o de Apple, número de WhatsApp, foto de perfil y datos de sesión. Si
+            inicias sesión con correo y contraseña, la contraseña la gestiona Firebase
+            Authentication y no la vemos.
           </li>
           <li>
             <strong>Verificación:</strong> número y foto de la cédula, nombres, apellidos, fecha de
@@ -55,6 +57,17 @@ export default function PoliticaPrivacidad() {
             <strong>Contenido del usuario:</strong> anuncios, solicitudes, títulos, descripciones,
             precios, imágenes, audios, comentarios, preguntas, mensajes dirigidos al asistente y
             demás contenido enviado a la plataforma.
+          </li>
+          <li>
+            <strong>Chat con talleres y servicios:</strong> los mensajes, fotos y notas de voz que
+            intercambias con un taller o prestador de servicios desde la aplicación. Los ven tú, ese
+            prestador y, cuando sea necesario para soporte o moderación, el equipo de Repuestos
+            Mérida.
+          </li>
+          <li>
+            <strong>Notificaciones:</strong> un identificador del dispositivo (token de Firebase
+            Cloud Messaging) para enviarte avisos de la aplicación, como respuestas a tus
+            solicitudes o mensajes nuevos. Puedes desactivarlas en los ajustes del teléfono.
           </li>
           <li>
             <strong>Actividad y datos técnicos:</strong> páginas visitadas, duración aproximada de
@@ -78,7 +91,7 @@ export default function PoliticaPrivacidad() {
         <h2>3. De dónde obtenemos la información</h2>
         <p className="mt-2">
           Recibimos información directamente del usuario, de los permisos que este activa en su
-          dispositivo, de los métodos de acceso con Google o WhatsApp y de los servicios técnicos
+          dispositivo, de los métodos de acceso con Google, Apple, correo o WhatsApp y de los servicios técnicos
           que operan la plataforma. Algunos anuncios también pueden elaborarse a partir de mensajes
           compartidos en grupos o canales de la comunidad. Si apareces en una publicación y deseas
           corregirla o retirarla, puedes solicitarlo por nuestros canales oficiales.
@@ -159,13 +172,16 @@ export default function PoliticaPrivacidad() {
           Usamos proveedores que procesan información para operar funciones concretas, entre ellos:
         </p>
         <ul className="mt-2">
-          <li>Google Firebase para autenticación, bases de datos, almacenamiento e infraestructura.</li>
+          <li>
+            Google Firebase para autenticación, bases de datos, almacenamiento, notificaciones e
+            infraestructura.
+          </li>
           <li>Google Gemini para las funciones de IA descritas en esta política.</li>
           <li>Anthropic Claude para el asistente conversacional de Plaza.</li>
           <li>Vercel para alojamiento, entrega del sitio y analítica web.</li>
           <li>Google AdSense o AdMob para publicidad, cuando estén habilitados.</li>
           <li>Google Maps u OpenStreetMap para funciones de mapas y ubicación.</li>
-          <li>Google y WhatsApp para acceso, comunicación o enlaces iniciados por el usuario.</li>
+          <li>Google, Apple y WhatsApp para acceso, comunicación o enlaces iniciados por el usuario.</li>
         </ul>
         <p className="mt-2">
           También podremos divulgar información cuando sea razonablemente necesario para cumplir
@@ -206,8 +222,9 @@ export default function PoliticaPrivacidad() {
           propios plazos técnicos conforme a sus condiciones.
         </p>
         <p className="mt-2">
-          Puedes solicitar la eliminación de tu cuenta y datos mediante la página{' '}
-          <a href="/eliminar-datos">Eliminar mis datos</a>. Algunas evidencias mínimas podrán
+          Puedes eliminar tu cuenta tú mismo desde la aplicación, en <strong>Mi cuenta</strong> →
+          engranaje de ajustes → <strong>Eliminar mi cuenta</strong>, o solicitarlo mediante la
+          página <a href="/eliminar-datos">Eliminar mis datos</a>. Algunas evidencias mínimas podrán
           conservarse cuando exista una obligación legal, un reclamo pendiente o una necesidad
           legítima de seguridad.
         </p>

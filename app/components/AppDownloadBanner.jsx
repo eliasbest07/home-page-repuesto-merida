@@ -6,8 +6,23 @@ import { usePathname } from 'next/navigation'
 const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.btmstudio.rep_merida'
 const APP_STORE_URL = 'https://apps.apple.com/app/repuestos-m%C3%A9rida-app/id6783600411'
 
-// Rutas con botones flotantes propios abajo (chat de Plaza) donde el banner estorbaría.
-const HIDDEN_PREFIXES = ['/plaza']
+// Rutas donde el banner estorbaría: el registro por WhatsApp y la verificación
+// de cédula tienen sus botones abajo y quien llega ahí ya viene de la app o del Oso.
+const HIDDEN_PREFIXES = ['/registro', '/auth']
+
+// La franja de cookies también va abajo: el banner espera a que la persona
+// decida (CookieConsent guarda la elección y avisa con este evento) para no
+// taparle los botones.
+const CONSENT_KEY = 'repuestos-merida-cookie-consent'
+const CONSENT_EVENT = 'repuestos-merida:cookie-consent'
+
+function cookieDecisionMade() {
+  try {
+    return Boolean(window.localStorage.getItem(CONSENT_KEY))
+  } catch {
+    return true
+  }
+}
 
 // iPhone/iPod/iPad (incluye iPadOS, que se reporta como Mac con pantalla táctil).
 // Safari en iOS cae aquí; cualquier navegador iOS debe ir al App Store igual.
@@ -51,14 +66,20 @@ export default function AppDownloadBanner() {
     setPlatform(p)
 
     // El banner aparece con el primer scroll del usuario (o de inmediato si la
-    // página ya carga desplazada, p. ej. al volver atrás).
-    if (window.scrollY > 0) {
-      setVisible(true)
-      return
-    }
-    const onFirstScroll = () => setVisible(true)
+    // página ya carga desplazada, p. ej. al volver atrás), una vez decidido lo
+    // de las cookies.
+    let scrolled = window.scrollY > 0
+    let decided = cookieDecisionMade()
+    const maybeShow = () => { if (scrolled && decided) setVisible(true) }
+    const onFirstScroll = () => { scrolled = true; maybeShow() }
+    const onConsent = () => { decided = true; maybeShow() }
+    maybeShow()
     window.addEventListener('scroll', onFirstScroll, { passive: true, once: true })
-    return () => window.removeEventListener('scroll', onFirstScroll)
+    window.addEventListener(CONSENT_EVENT, onConsent)
+    return () => {
+      window.removeEventListener('scroll', onFirstScroll)
+      window.removeEventListener(CONSENT_EVENT, onConsent)
+    }
   }, [])
 
   if (!visible || !platform) return null

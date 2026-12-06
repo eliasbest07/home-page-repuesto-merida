@@ -6,10 +6,13 @@ import Link from 'next/link'
 import { saveSession } from '@/lib/rifaSession'
 import { auth } from '@/lib/firebase'
 import { signInWithCustomToken } from 'firebase/auth'
+import { DESTINO_REGISTRO } from '@/app/registro/PedirEnlace'
 
+// En la web solo quedan el registro y la verificación de cédula: el enlace del
+// Oso siempre termina ahí, aunque traiga como destino una página que ya no existe.
 function safeRedirect(value) {
-  if (!value || typeof value !== 'string') return '/solicitados'
-  if (!value.startsWith('/') || value.startsWith('//')) return '/solicitados'
+  if (!value || typeof value !== 'string') return DESTINO_REGISTRO
+  if (!value.startsWith('/registro/')) return DESTINO_REGISTRO
   return value
 }
 
@@ -91,12 +94,11 @@ function MagicInner() {
           expiresAt: data.expiresAt,
         })
 
-        // Link de origen: el guardado en /login (antes de ir a WhatsApp) manda;
-        // el del magic_link es respaldo (suele venir "/" si el bot no lo capturó).
+        // Destino: el guardado por el botón «Regístrate por WhatsApp» manda; el
+        // del magic_link es respaldo. Los dos se limitan a /registro.
         let saved = null
         try { saved = localStorage.getItem('login_redirect') } catch {}
-        const botDest = safeRedirect(data.redirect)
-        const dest = safeRedirect(saved || (botDest !== '/' ? botDest : null))
+        const dest = safeRedirect(saved || data.redirect)
         try { localStorage.removeItem('login_redirect') } catch {}
         try { localStorage.removeItem('login_google_pending') } catch {}
 
@@ -132,8 +134,8 @@ function MagicInner() {
         texto={error}
         error
         extra={
-          <Link href="/login" className="mt-4 inline-block text-sm font-semibold text-green-600 hover:text-green-700">
-            Ir a iniciar sesión
+          <Link href="/registro" className="mt-4 inline-block text-sm font-semibold text-green-600 hover:text-green-700">
+            Pedir otro enlace por WhatsApp
           </Link>
         }
       />
