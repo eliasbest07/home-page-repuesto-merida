@@ -130,7 +130,7 @@ export default function SoportePage() {
                 Instala nuestra app
               </h2>
               <p className="mt-4 max-w-2xl text-lg leading-8 text-emerald-50">
-                Lleva nuestros servicios contigo y accede más rápido desde tu teléfono. La aplicación está disponible para Android y próximamente para iPhone.
+                Lleva nuestros servicios contigo y accede más rápido desde tu teléfono. Repuestos Mérida está disponible para Android y iPhone.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -147,15 +147,18 @@ export default function SoportePage() {
                   <span><span className="block text-xs">Disponible en</span><span className="block text-lg font-bold leading-5">Google Play</span></span>
                 </a>
 
-                <div
-                  className="inline-flex min-h-16 items-center justify-center gap-3 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-left text-white"
-                  aria-label="Aplicación para App Store próximamente"
+                <a
+                  href="https://apps.apple.com/app/id6783600411"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-16 items-center justify-center gap-3 rounded-xl bg-white px-5 py-3 text-left text-slate-950 shadow-lg transition hover:bg-emerald-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-800"
+                  aria-label="Descargar en App Store"
                 >
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8 fill-current">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8 fill-emerald-600">
                     <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.27-.07 2.15.7 2.89.76 1.1-.22 2.16-.85 3.34-.77 1.42.12 2.49.67 3.2 1.67-2.93 1.76-2.23 5.62.45 6.7-.54 1.42-1.25 2.83-1.88 4.61ZM12.03 7.25C11.88 5.14 13.6 3.4 15.57 3.23c.27 2.44-2.22 4.26-3.54 4.02Z" />
                   </svg>
-                  <span><span className="block text-xs text-emerald-100">Próximamente en</span><span className="block text-lg font-bold leading-5">App Store</span></span>
-                </div>
+                  <span><span className="block text-xs">Descargar en</span><span className="block text-lg font-bold leading-5">App Store</span></span>
+                </a>
               </div>
             </div>
 
