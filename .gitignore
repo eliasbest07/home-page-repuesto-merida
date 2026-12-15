@@ -19,6 +19,9 @@
 !/scripts/verify-firebase-backup.mjs
 !/scripts/download-verification-files.mjs
 !/scripts/check-rules-sync.mjs
+!/scripts/test-visitas-qr.mjs
+!/scripts/test-visitas-qr-reglas.mjs
+!/scripts/contar-visitas-qr.mjs
 /output/audits/
 /backups/
 # next.js

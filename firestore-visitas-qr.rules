@@ -1,0 +1,17 @@
+    // Contador de entradas por QR del evento de motos (repuestosmerida.app/#1,
+    // #2, #3; ver lib/visitaQr.js en home-page-repuesto-merida). Cualquiera,
+    // con o sin sesión, puede CREAR una visita con exactamente estos campos:
+    // qr (1, 2 o 3), plataforma ('android' | 'ios' | 'otro') y creado_en con la
+    // hora del servidor. Nadie la lee, edita ni borra desde la página: solo el
+    // administrador (claim admin) la lee.
+    match /visitas_qr/{visitaId} {
+      allow create: if request.resource.data.keys().hasOnly(['qr', 'plataforma', 'creado_en'])
+                    && request.resource.data.keys().hasAll(['qr', 'plataforma', 'creado_en'])
+                    && request.resource.data.qr is int
+                    && request.resource.data.qr in [1, 2, 3]
+                    && request.resource.data.plataforma in ['android', 'ios', 'otro']
+                    && request.resource.data.creado_en == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+

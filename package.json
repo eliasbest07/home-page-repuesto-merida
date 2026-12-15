@@ -19,7 +19,10 @@
     "backup:firebase": "node --env-file-if-exists=.env.local scripts/backup-firebase-ecosystem.mjs",
     "verify:firebase-backup": "node scripts/verify-firebase-backup.mjs",
     "privacy:download-verification": "node --env-file-if-exists=.env.local scripts/download-verification-files.mjs",
-    "seo:audit": "node scripts/technical-seo-audit.mjs"
+    "seo:audit": "node scripts/technical-seo-audit.mjs",
+    "test:visitas-qr": "node scripts/test-visitas-qr.mjs",
+    "test:visitas-qr-reglas": "node --env-file-if-exists=.env.local scripts/test-visitas-qr-reglas.mjs",
+    "count:visitas-qr": "node --env-file-if-exists=.env.local scripts/contar-visitas-qr.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.78.0",

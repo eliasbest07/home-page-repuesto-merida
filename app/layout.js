@@ -5,6 +5,7 @@ import CookieConsent from '@/app/components/CookieConsent'
 import GlobalLegalLinks from '@/app/components/GlobalLegalLinks'
 import ConsentAwareAnalytics from '@/app/components/ConsentAwareAnalytics'
 import AppDownloadBanner from '@/app/components/AppDownloadBanner'
+import ContadorQR from '@/app/components/ContadorQR'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://repuestosmerida.com'
 const localKeywordText = LOCAL_SEO_SIGNALS.highValueKeywords.join(', ')
@@ -75,6 +76,7 @@ export default function RootLayout({ children }) {
         <AppDownloadBanner />
         <CookieConsent />
         <ConsentAwareAnalytics />
+        <ContadorQR />
       </body>
     </html>
   )
